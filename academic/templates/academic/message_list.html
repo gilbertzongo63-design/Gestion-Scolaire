@@ -1,0 +1,39 @@
+{% extends "academic/base.html" %}
+
+{% block title %}Messages - EduManage{% endblock %}
+{% block breadcrumb %}Messages{% endblock %}
+
+{% block content %}
+<div class="table-wrap">
+  <h1 class="section-title">Messagerie interne</h1>
+
+  {% if messages %}
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Objet</th>
+            <th>Expéditeur</th>
+            <th>Destinataire</th>
+            <th>Date</th>
+            <th>Lu</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for message in messages %}
+          <tr>
+            <td>{{ message.subject }}</td>
+            <td>{{ message.sender }}</td>
+            <td>{{ message.recipient }}</td>
+            <td>{{ message.sent_at }}</td>
+            <td>{{ message.read|yesno:"Oui,Non" }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="alert alert-info mb-0">Aucun message.</div>
+  {% endif %}
+</div>
+{% endblock %}

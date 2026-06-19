@@ -1,0 +1,37 @@
+{% extends "academic/base.html" %}
+
+{% block title %}Étudiants - EduManage{% endblock %}
+{% block breadcrumb %}Étudiants{% endblock %}
+
+{% block content %}
+<div class="table-wrap">
+  <h1 class="section-title">Liste des étudiants</h1>
+
+  {% if students %}
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Nom</th>
+            <th>Prénom</th>
+            <th>Date de naissance</th>
+            <th>Adresse</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for student in students %}
+          <tr>
+            <td>{{ student.user.last_name }}</td>
+            <td>{{ student.user.first_name }}</td>
+            <td>{{ student.date_of_birth }}</td>
+            <td>{{ student.address }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="alert alert-info mb-0">Aucun étudiant.</div>
+  {% endif %}
+</div>
+{% endblock %}

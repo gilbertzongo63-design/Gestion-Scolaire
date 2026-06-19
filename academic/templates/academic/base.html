@@ -1,0 +1,139 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}EduManage{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="{% url 'academic:home' %}">EduManage</a>
+
+      <nav class="sidebar-nav" aria-label="Navigation principale">
+        <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="{% url 'academic:home' %}">
+          <i class="fa-solid fa-house"></i>
+          <span>Accueil</span>
+        </a>
+        <a class="nav-link {% if request.resolver_match.url_name == 'student_list' %}active{% endif %}" href="{% url 'academic:student_list' %}">
+          <i class="fa-solid fa-graduation-cap"></i>
+          <span>Étudiants</span>
+        </a>
+        <a class="nav-link {% if request.resolver_match.url_name == 'teacher_list' %}active{% endif %}" href="{% url 'academic:teacher_list' %}">
+          <i class="fa-solid fa-users"></i>
+          <span>Enseignants</span>
+        </a>
+        <a class="nav-link {% if request.resolver_match.url_name == 'course_list' %}active{% endif %}" href="{% url 'academic:course_list' %}">
+          <i class="fa-regular fa-clipboard"></i>
+          <span>Cours</span>
+        </a>
+        <a class="nav-link {% if request.resolver_match.url_name == 'class_list' %}active{% endif %}" href="{% url 'academic:class_list' %}">
+          <i class="fa-regular fa-clipboard"></i>
+          <span>Classes</span>
+        </a>
+        <a class="nav-link {% if request.resolver_match.url_name == 'exam_list' %}active{% endif %}" href="{% url 'academic:exam_list' %}">
+          <i class="fa-regular fa-calendar-check"></i>
+          <span>Examens</span>
+        </a>
+        <a class="nav-link {% if request.resolver_match.url_name == 'grade_list' %}active{% endif %}" href="{% url 'academic:grade_list' %}">
+          <i class="fa-solid fa-chart-line"></i>
+          <span>Notes</span>
+        </a>
+        <a class="nav-link {% if request.resolver_match.url_name == 'absence_list' %}active{% endif %}" href="{% url 'academic:absence_list' %}">
+          <i class="fa-regular fa-calendar-xmark"></i>
+          <span>Absences</span>
+        </a>
+        <a class="nav-link {% if request.resolver_match.url_name == 'report_card_list' %}active{% endif %}" href="{% url 'academic:report_card_list' %}">
+          <i class="fa-regular fa-file-lines"></i>
+          <span>Bulletins</span>
+        </a>
+
+        <div class="nav-divider"></div>
+
+        <a class="nav-link {% if request.resolver_match.url_name == 'payment_list' %}active{% endif %}" href="{% url 'academic:payment_list' %}">
+          <i class="fa-solid fa-credit-card"></i>
+          <span>Paiements</span>
+        </a>
+        <a class="nav-link {% if request.resolver_match.url_name == 'scholarship_list' %}active{% endif %}" href="{% url 'academic:scholarship_list' %}">
+          <i class="fa-solid fa-award"></i>
+          <span>Bourses</span>
+        </a>
+        <a class="nav-link {% if request.resolver_match.url_name == 'message_list' %}active{% endif %}" href="{% url 'academic:message_list' %}">
+          <i class="fa-regular fa-envelope"></i>
+          <span>Messages</span>
+        </a>
+        <a class="nav-link {% if request.resolver_match.url_name == 'notification_list' %}active{% endif %}" href="{% url 'academic:notification_list' %}">
+          <i class="fa-regular fa-bell"></i>
+          <span>Notifications</span>
+        </a>
+
+        <div class="nav-divider"></div>
+
+        <a class="nav-link" href="/admin/">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>Administration</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-user">
+        <div class="user-avatar">
+          <i class="fa-solid fa-user-tie"></i>
+        </div>
+        <div>
+          <strong>Admin Scholastique</strong>
+          <span>admin@edumanage.com</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="breadcrumb-wrap">
+          <span>Dashboard</span>
+          <i class="fa-solid fa-chevron-right"></i>
+          <strong>{% block breadcrumb %}Accueil{% endblock %}</strong>
+        </div>
+
+        <div class="top-actions">
+          <form class="search-box" role="search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" placeholder="Rechercher..." aria-label="Rechercher">
+          </form>
+          {% if request.user.is_authenticated %}
+            <div class="d-flex align-items-center gap-2">
+              <span class="text-white">{{ request.user.get_full_name|default:request.user.username }}</span>
+              <a class="btn btn-light btn-sm" href="{% url 'users:dashboard' %}"><i class="fas fa-tachometer-alt"></i> Mon tableau de bord</a>
+              <a class="btn btn-light btn-sm" href="{% url 'users:logout' %}"><i class="fas fa-sign-out-alt"></i> Déconnexion</a>
+            </div>
+          {% else %}
+            <a class="btn btn-light btn-sm" href="{% url 'users:login' %}">Connexion</a>
+          {% endif %}
+          <button class="icon-button" type="button" aria-label="Notifications">
+            <i class="fa-regular fa-bell"></i>
+          </button>
+        </div>
+      </header>
+
+      <main class="page-content">
+        {% block content %}{% endblock %}
+      </main>
+
+      <footer class="app-footer">
+        <span>© 2025 EduManage System. Tous droits réservés.</span>
+        <nav aria-label="Liens secondaires">
+          <a href="#">Politique de confidentialité</a>
+          <a href="#">Conditions d'utilisation</a>
+          <a href="#">Contact</a>
+        </nav>
+      </footer>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

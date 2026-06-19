@@ -1,0 +1,53 @@
+{% extends "academic/base.html" %}
+
+{% block title %}Notes - EduManage{% endblock %}
+{% block breadcrumb %}Notes{% endblock %}
+
+{% block content %}
+<div class="table-wrap">
+  <h1 class="section-title">Suivi des notes</h1>
+
+  {% if request.user.is_authenticated and request.user.role == 'teacher' or request.user.is_authenticated and request.user.role == 'admin' %}
+    <div class="mb-3">
+      <a class="btn btn-sm btn-primary" href="{% url 'academic:grade_create' %}"><i class="fas fa-plus"></i> Ajouter une note</a>
+    </div>
+  {% endif %}
+  {% if grades %}
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Étudiant</th>
+            <th>Examen</th>
+            <th>Cours</th>
+            <th>Classe</th>
+            <th>Note</th>
+            <th>Appréciation</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for grade in grades %}
+          <tr>
+            <td>{{ grade.student }}</td>
+            <td>{{ grade.exam.title }}</td>
+            <td>{{ grade.exam.course.name }}</td>
+            <td>{{ grade.exam.school_class.name }}</td>
+            <td>{{ grade.score }} / {{ grade.exam.max_score }}</td>
+            <td>{{ grade.comment }}</td>
+            <td>
+              {% if request.user.is_authenticated and request.user.role == 'teacher' or request.user.is_authenticated and request.user.role == 'admin' %}
+                <a class="btn btn-sm btn-outline-secondary" href="{% url 'academic:grade_update' grade.pk %}"><i class="fas fa-edit"></i> Éditer</a>
+                <a class="btn btn-sm btn-outline-danger" data-confirm="Supprimer cette note ?" href="{% url 'academic:grade_delete' grade.pk %}"><i class="fas fa-trash"></i> Supprimer</a>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="alert alert-info mb-0">Aucune note.</div>
+  {% endif %}
+</div>
+{% endblock %}

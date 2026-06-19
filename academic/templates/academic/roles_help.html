@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Rôles et permissions - Aide{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-body">
+    <h3>Rôles disponibles</h3>
+    <ul>
+      <li><strong>Admin</strong> : accès complet, gestion des classes, utilisateurs, examens, notes, paiements.</li>
+      <li><strong>Teacher</strong> : peut créer/éditer/supprimer examens et notes; accéder à son tableau de bord.</li>
+      <li><strong>Student</strong> : accès en lecture à ses notes, bulletins et absences.</li>
+      <li><strong>Parent</strong> : accès en lecture aux informations de ses enfants (notes, absences, bulletins).</li>
+    </ul>
+
+    <h4>Pages protégées</h4>
+    <ul>
+      <li>Création d'examens/notes : `teacher` et `admin`</li>
+      <li>Gestion des classes : `admin` uniquement</li>
+      <li>Création/édition des cours : `teacher` et `admin`</li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

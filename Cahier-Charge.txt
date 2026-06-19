@@ -1,0 +1,48 @@
+Cahier des charges – Projet universitaire : Système de gestion scolaire
+1. Contexte et justification
+Dans le cadre du projet tutoré universitaire, il est demandé de concevoir une application web
+permettant de gérer les aspects administratifs et académiques d'un établissement scolaire.
+Ce projet vise à mettre en pratique les compétences acquises en programmation, conception de
+bases de données et développement web.
+2. Objectifs pédagogiques
+• Appliquer les concepts de modélisation UML et de conception de bases de données.
+• Développer une application web avec Django (Python) et Bootstrap.
+• Mettre en œuvre les notions de sécurité, authentification et gestion des rôles.
+• Produire une documentation technique et un rapport universitaire complet.
+3. Architecture technique
+• Langage : Python 3.14
+• Framework Backend : Django 6.0.5
+• Framework Frontend : Bootstrap (HTML/CSS/JS)
+• Base de données : PostgreSQL
+• Serveur : Déploiement sur Linux (Ubuntu)
+• Authentification : Utilisateurs avec rôles (Admin, Professeur, Élève, Parent)
+4. Modules fonctionnels
+4.1 Gestion des utilisateurs
+• Création et gestion des comptes (Admin, Professeur, Élève, Parent).
+• Authentification sécurisée.
+• Attribution des rôles et permissions.
+4.2 Gestion académique
+• Gestion des classes et des cours.
+• Saisie et suivi des notes.
+• Organisation des examens.
+• Génération des bulletins scolaires (PDF).
+4.3 Gestion administrative
+• Inscription des élèves.
+• Suivi des paiements et bourses.
+• Gestion des enseignants et du personnel.
+4.4 Communication
+• Portail élèves/parents (consultation des notes, absences, paiements).
+• Notifications par email/SMS.
+• Messagerie interne.
+4.5 Reporting
+• Tableaux de bord pour la direction.
+• Rapports exportables (PDF, Excel).
+5. Contraintes
+• Respect des normes de protection des données (RGPD).
+• Accessibilité
+• Interface responsive (mobile, tablette, PC).
+6. Livrables
+• Application web fonctionnelle.
+• Documentation technique (installation, maintenance).
+• Manuel utilisateur.
+• Rapport universitaire détaillé (analyse, conception, développement, tests).

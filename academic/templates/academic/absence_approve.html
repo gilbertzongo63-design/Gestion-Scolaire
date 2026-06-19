@@ -1,0 +1,24 @@
+{% extends "academic/base.html" %}
+
+{% block title %}Valider absence - EduManage{% endblock %}
+{% block breadcrumb %}Valider absence{% endblock %}
+
+{% block content %}
+<div class="table-wrap">
+  <h1 class="section-title">Valider absence</h1>
+  <div class="card mb-4">
+    <div class="card-body">
+      <p><strong>Étudiant :</strong> {{ absence.student }}</p>
+      <p><strong>Cours :</strong> {{ absence.course|default:'-' }}</p>
+      <p><strong>Date :</strong> {{ absence.absence_date }}</p>
+      <p><strong>Motif :</strong> {{ absence.reason|default:'Aucun motif fourni' }}</p>
+      <p><strong>Status :</strong> {{ absence.justified|yesno:'Justifiée,Non justifiée' }}</p>
+    </div>
+  </div>
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-success"><i class="fas fa-check"></i> Approuver</button>
+    <a href="{% url 'academic:absence_list' %}" class="btn btn-secondary">Retour</a>
+  </form>
+</div>
+{% endblock %}

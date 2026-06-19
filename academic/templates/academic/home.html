@@ -1,0 +1,130 @@
+{% extends "academic/base.html" %}
+
+{% block title %}Accueil - EduManage{% endblock %}
+{% block breadcrumb %}Accueil{% endblock %}
+
+{% block content %}
+<section class="hero-card">
+  <h1>Bienvenue sur le système de gestion scolaire</h1>
+  <p>Gérez efficacement votre établissement avec nos outils intégrés. Accédez rapidement aux différentes sections du système ci-dessous.</p>
+</section>
+
+<div class="content-grid">
+  <div class="cards-grid">
+    <article class="feature-card">
+      <div>
+        <div class="feature-top">
+          <div class="feature-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+          <i class="fa-solid fa-chevron-right text-secondary"></i>
+        </div>
+        <h3>Étudiants</h3>
+        <p>Consultez et gérez la base de données des étudiants inscrits.</p>
+      </div>
+      <a href="{% url 'academic:student_list' %}" class="btn btn-primary w-100">Liste des étudiants</a>
+    </article>
+
+    <article class="feature-card">
+      <div>
+        <div class="feature-top">
+          <div class="feature-icon teacher-icon">
+            <i class="fa-solid fa-users"></i>
+          </div>
+          <i class="fa-solid fa-chevron-right text-secondary"></i>
+        </div>
+        <h3>Enseignants</h3>
+        <p>Suivez les dossiers du personnel enseignant et leurs affectations.</p>
+      </div>
+      <a href="{% url 'academic:teacher_list' %}" class="btn btn-primary w-100">Liste des enseignants</a>
+    </article>
+
+    <article class="feature-card">
+      <div>
+        <div class="feature-top">
+          <div class="feature-icon course-icon">
+            <i class="fa-regular fa-clipboard"></i>
+          </div>
+          <i class="fa-solid fa-chevron-right text-secondary"></i>
+        </div>
+        <h3>Cours</h3>
+        <p>Gérez le catalogue des cours et les programmes académiques.</p>
+      </div>
+      <a href="{% url 'academic:course_list' %}" class="btn btn-primary w-100">Liste des cours</a>
+    </article>
+
+    <article class="feature-card">
+      <div>
+        <div class="feature-top">
+          <div class="feature-icon class-icon">
+            <i class="fa-regular fa-clipboard"></i>
+          </div>
+          <i class="fa-solid fa-chevron-right text-secondary"></i>
+        </div>
+        <h3>Classes</h3>
+        <p>Planifiez les horaires et l'occupation des salles de classe.</p>
+      </div>
+      <a href="{% url 'academic:class_list' %}" class="btn btn-primary w-100">Liste des classes</a>
+    </article>
+  </div>
+
+  <aside class="side-stack">
+    <section class="side-card">
+      <div class="side-card-title">Statistiques des utilisateurs</div>
+      <div class="kpi-list">
+        <div class="kpi-item">
+          <div class="kpi-left">
+            <div class="kpi-icon"><i class="fa-solid fa-users"></i></div>
+            <span class="kpi-name">Total utilisateurs</span>
+          </div>
+          <span class="kpi-value">{{ total_users }}</span>
+        </div>
+
+        <div class="kpi-item">
+          <div class="kpi-left">
+            <div class="kpi-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <span class="kpi-name">Étudiants</span>
+          </div>
+          <span class="kpi-value">{{ students }}</span>
+        </div>
+
+        <div class="kpi-item">
+          <div class="kpi-left">
+            <div class="kpi-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+            <span class="kpi-name">Enseignants</span>
+          </div>
+          <span class="kpi-value">{{ teachers }}</span>
+        </div>
+
+        <div class="kpi-item">
+          <div class="kpi-left">
+            <div class="kpi-icon"><i class="fa-solid fa-user-tie"></i></div>
+            <span class="kpi-name">Parents</span>
+          </div>
+          <span class="kpi-value">{{ parents }}</span>
+        </div>
+
+        <div class="kpi-item">
+          <div class="kpi-left">
+            <div class="kpi-icon"><i class="fa-solid fa-shield"></i></div>
+            <span class="kpi-name">Administrateurs</span>
+          </div>
+          <span class="kpi-value">{{ admins }}</span>
+        </div>
+
+        <div class="kpi-item">
+          <div class="kpi-left">
+            <div class="kpi-icon"><i class="fa-solid fa-clock"></i></div>
+            <span class="kpi-name">Absences non justifiées</span>
+          </div>
+          <span class="kpi-value">{{ unjustified_absences }}</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="side-card help-card">
+      <div class="side-card-title">Besoin d'aide ?</div>
+      <p>Consultez notre centre d'aide ou contactez le support technique.</p>
+      <a href="#" class="btn btn-light w-100">Support technique</a>
+    </section>
+  </aside>
+</div>
+{% endblock %}

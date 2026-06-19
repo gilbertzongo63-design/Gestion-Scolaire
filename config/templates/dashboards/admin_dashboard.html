@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Tableau de bord Admin - Gestion scolaire{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-md-4 mb-4">
+    <div class="card border-primary shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Étudiants</h5>
+        <p class="display-6">{{ total_students }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4 mb-4">
+    <div class="card border-success shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Enseignants</h5>
+        <p class="display-6">{{ total_teachers }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4 mb-4">
+    <div class="card border-warning shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Cours</h5>
+        <p class="display-6">{{ total_courses }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row">
+  <div class="col-md-4 mb-4">
+    <div class="card border-info shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Paiements</h5>
+        <p class="display-6">{{ total_payments }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4 mb-4">
+    <div class="card border-secondary shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Bourses</h5>
+        <p class="display-6">{{ total_scholarships }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4 mb-4">
+    <div class="card border-dark shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Notifications</h5>
+        <p class="display-6">{{ notifications }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Actions rapides administrateur -->
+<div class="row mt-4">
+  <div class="col-12">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Actions rapides</h5>
+        <div class="btn-group" role="group">
+          <a href="{% url 'academic:class_create' %}" class="btn btn-sm btn-primary">Créer une classe</a>
+          <a href="{% url 'academic:course_create' %}" class="btn btn-sm btn-primary">Créer un cours</a>
+          <a href="{% url 'academic:student_list' %}" class="btn btn-sm btn-outline-secondary">Liste des étudiants</a>
+          <a href="{% url 'admin:index' %}" class="btn btn-sm btn-outline-dark">Administration complète</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

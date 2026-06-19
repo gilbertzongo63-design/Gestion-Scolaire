@@ -1,0 +1,39 @@
+{% extends "academic/base.html" %}
+
+{% block title %}Notifications - EduManage{% endblock %}
+{% block breadcrumb %}Notifications{% endblock %}
+
+{% block content %}
+<div class="table-wrap">
+  <h1 class="section-title">Notifications</h1>
+
+  {% if notifications %}
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Titre</th>
+            <th>Destinataire</th>
+            <th>Canal</th>
+            <th>Envoyée</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for notification in notifications %}
+          <tr>
+            <td>{{ notification.title }}</td>
+            <td>{{ notification.recipient }}</td>
+            <td>{{ notification.get_channel_display }}</td>
+            <td>{{ notification.sent|yesno:"Oui,Non" }}</td>
+            <td>{{ notification.created_at }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="alert alert-info mb-0">Aucune notification.</div>
+  {% endif %}
+</div>
+{% endblock %}

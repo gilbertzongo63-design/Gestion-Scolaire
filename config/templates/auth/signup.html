@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}S'inscrire - Gestion scolaire{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-6 col-md-8">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="card-title mb-1">S'inscrire</h2>
+        <p class="text-muted mb-4">Créez un compte pour accéder à EduManage.</p>
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {{ form.non_field_errors }}
+          
+          <div class="mb-3">
+            <label class="form-label" for="id_username">Nom d'utilisateur</label>
+            {{ form.username }}
+            {% if form.username.errors %}
+              <div class="invalid-feedback d-block">{{ form.username.errors.0 }}</div>
+            {% endif %}
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label" for="id_first_name">Prénom</label>
+              {{ form.first_name }}
+              {% if form.first_name.errors %}
+                <div class="invalid-feedback d-block">{{ form.first_name.errors.0 }}</div>
+              {% endif %}
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label" for="id_last_name">Nom</label>
+              {{ form.last_name }}
+              {% if form.last_name.errors %}
+                <div class="invalid-feedback d-block">{{ form.last_name.errors.0 }}</div>
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="id_email">Email</label>
+            {{ form.email }}
+            {% if form.email.errors %}
+              <div class="invalid-feedback d-block">{{ form.email.errors.0 }}</div>
+            {% endif %}
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Rôle</label>
+            <div class="card border-light">
+              <div class="card-body">
+                {% for radio in form.role %}
+                  <div class="form-check mb-2">
+                    {{ radio.tag }}
+                    <label class="form-check-label" for="{{ radio.id_for_label }}">
+                      {{ radio.choice_label }}
+                    </label>
+                  </div>
+                {% endfor %}
+              </div>
+            </div>
+            {% if form.role.errors %}
+              <div class="invalid-feedback d-block">{{ form.role.errors.0 }}</div>
+            {% endif %}
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="id_password1">Mot de passe</label>
+            {{ form.password1 }}
+            {% if form.password1.errors %}
+              <div class="invalid-feedback d-block">{{ form.password1.errors.0 }}</div>
+            {% endif %}
+            {% if form.password1.help_text %}
+              <small class="form-text text-muted d-block mt-1">{{ form.password1.help_text|safe }}</small>
+            {% endif %}
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="id_password2">Confirmation du mot de passe</label>
+            {{ form.password2 }}
+            {% if form.password2.errors %}
+              <div class="invalid-feedback d-block">{{ form.password2.errors.0 }}</div>
+            {% endif %}
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100 mb-3">S'inscrire</button>
+
+          <p class="text-center text-muted">
+            Vous avez déjà un compte? <a href="{% url 'users:login' %}">Se connecter</a>
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

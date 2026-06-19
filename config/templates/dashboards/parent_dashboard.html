@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block title %}Tableau de bord Parent - Gestion Scolaire{% endblock %}
+
+{% block page_title %}
+<div class="mb-4">
+    <h1><i class="fas fa-home"></i> Espace parents</h1>
+    <p class="text-muted">Bienvenue {{ user.get_full_name|default:user.username }}</p>
+</div>
+{% endblock %}
+
+{% block content %}
+<!-- Statistiques -->
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card bg-primary text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title mb-0">Nombre d'enfants</h6>
+                        <h2 class="mb-0">{{ total_children }}</h2>
+                    </div>
+                    <i class="fas fa-users fa-3x opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Enfants -->
+{% if my_children %}
+    <div class="row">
+        {% for child in my_children %}
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-user"></i> {{ child.user.get_full_name }}</h5>
+                    </div>
+                    <div class="card-body">
+                        <dl class="row small">
+                            <dt class="col-sm-5">Classe:</dt>
+                            <dd class="col-sm-7">
+                                {% for cls in child.class_set.all %}
+                                    <span class="badge bg-info">{{ cls.name }}</span>
+                                {% empty %}
+                                    <span class="text-muted">--</span>
+                                {% endfor %}
+                            </dd>
+                            
+                            <dt class="col-sm-5">Notes:</dt>
+                            <dd class="col-sm-7">
+                                <span class="badge bg-success">
+                                    {% with grades_count=child.grade_set.all|length %}
+                                        {{ grades_count }} note{{ grades_count|pluralize }}
+                                    {% endwith %}
+                                </span>
+                            </dd>
+                            
+                            <dt class="col-sm-5">Absences:</dt>
+                            <dd class="col-sm-7">
+                                <span class="badge bg-warning">
+                                    {% with absences_count=child.absence_set.all|length %}
+                                        {{ absences_count }} absence{{ absences_count|pluralize }}
+                                    {% endwith %}
+                                </span>
+                            </dd>
+                        </dl>
+                        
+                        <div class="btn-group w-100 mt-3" role="group">
+                            <a href="{% url 'academic:grade_list' %}" class="btn btn-sm btn-outline-primary" title="Voir les notes">
+                                <i class="fas fa-pen"></i> Notes
+                            </a>
+                            <a href="{% url 'academic:absence_list' %}" class="btn btn-sm btn-outline-warning" title="Voir les absences">
+                                <i class="fas fa-clock"></i> Absences
+                            </a>
+                            <a href="{% url 'academic:report_card_list' %}" class="btn btn-sm btn-outline-success" title="Voir les bulletins">
+                                <i class="fas fa-file-pdf"></i> Bulletins
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <!-- Informations -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-info-circle"></i> Informations importantes</h5>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info mb-0">
+                        <i class="fas fa-lightbulb"></i>
+                        <strong>À savoir:</strong>
+                        <ul class="mb-0 mt-2">
+                            <li>Vous pouvez consulter les notes et absences de vos enfants</li>
+                            <li>Les bulletins scolaires sont disponibles dans "Bulletins"</li>
+                            <li>Contactez l'établissement pour toute question</li>
+                            <li>Les paiements peuvent être consultés dans "Paiements"</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% else %}
+    <div class="alert alert-info">
+        <i class="fas fa-info-circle"></i>
+        <strong>Aucun enfant assigné:</strong> Veuillez contacter l'établissement pour l'assignation d'enfants à votre compte.
+    </div>
+{% endif %}
+{% endblock %}
+
+{% block sidebar %}
+<div class="sidebar">
+    <h6 class="fw-bold mb-3"><i class="fas fa-home"></i> Navigation</h6>
+    <a href="{% url 'academic:home' %}" class="sidebar-item">
+        <i class="fas fa-th-large"></i> Tableau de bord
+    </a>
+    <a href="{% url 'academic:grade_list' %}" class="sidebar-item">
+        <i class="fas fa-pen"></i> Notes enfants
+    </a>
+    <a href="{% url 'academic:absence_list' %}" class="sidebar-item">
+        <i class="fas fa-clock"></i> Absences
+    </a>
+    <a href="{% url 'academic:report_card_list' %}" class="sidebar-item">
+        <i class="fas fa-file-pdf"></i> Bulletins
+    </a>
+    <a href="{% url 'academic:payment_list' %}" class="sidebar-item">
+        <i class="fas fa-credit-card"></i> Paiements
+    </a>
+    
+    <h6 class="fw-bold mb-3 mt-4"><i class="fas fa-user"></i> Profil</h6>
+    <a href="{% url 'users:profile' %}" class="sidebar-item">
+        <i class="fas fa-user"></i> Mon profil
+    </a>
+    <a href="{% url 'users:change_password' %}" class="sidebar-item">
+        <i class="fas fa-key"></i> Mot de passe
+    </a>
+</div>
+{% endblock %}

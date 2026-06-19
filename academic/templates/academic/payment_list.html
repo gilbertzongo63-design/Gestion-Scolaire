@@ -1,0 +1,41 @@
+{% extends "academic/base.html" %}
+
+{% block title %}Paiements - EduManage{% endblock %}
+{% block breadcrumb %}Paiements{% endblock %}
+
+{% block content %}
+<div class="table-wrap">
+  <h1 class="section-title">Suivi des paiements</h1>
+
+  {% if payments %}
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Élève</th>
+            <th>Montant</th>
+            <th>Échéance</th>
+            <th>Paiement</th>
+            <th>Statut</th>
+            <th>Référence</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for payment in payments %}
+          <tr>
+            <td>{{ payment.student }}</td>
+            <td>{{ payment.amount }}</td>
+            <td>{{ payment.due_date }}</td>
+            <td>{{ payment.paid_date|default:"-" }}</td>
+            <td>{{ payment.get_status_display }}</td>
+            <td>{{ payment.reference }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="alert alert-info mb-0">Aucun paiement.</div>
+  {% endif %}
+</div>
+{% endblock %}

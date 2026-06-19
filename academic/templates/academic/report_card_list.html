@@ -1,0 +1,44 @@
+{% extends "academic/base.html" %}
+
+{% block title %}Bulletins - EduManage{% endblock %}
+{% block breadcrumb %}Bulletins{% endblock %}
+
+{% block content %}
+<div class="table-wrap">
+  <div class="table-heading">
+    <h1 class="section-title mb-0">Bulletins scolaires</h1>
+    <a class="btn btn-primary" href="{% url 'academic:report_cards_excel' %}">Exporter Excel</a>
+  </div>
+
+  {% if report_cards %}
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Étudiant</th>
+            <th>Classe</th>
+            <th>Période</th>
+            <th>Moyenne</th>
+            <th>Rang</th>
+            <th>PDF</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for report_card in report_cards %}
+          <tr>
+            <td>{{ report_card.student }}</td>
+            <td>{{ report_card.school_class.name }}</td>
+            <td>{{ report_card.get_period_display }}</td>
+            <td>{{ report_card.average|default:"-" }}</td>
+            <td>{{ report_card.rank|default:"-" }}</td>
+            <td><a href="{% url 'academic:report_card_pdf' report_card.pk %}">Télécharger</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="alert alert-info mb-0">Aucun bulletin.</div>
+  {% endif %}
+</div>
+{% endblock %}

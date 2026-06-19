@@ -1,0 +1,41 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | EduAdmin Pro{% endblock %}
+
+{% block branding %}
+<h1 id="site-name"><a href="{% url 'admin:index' %}">EduAdmin Pro</a></h1>
+{% endblock %}
+
+{% block nav-global %}
+<form class="admin-search" action="{% url 'admin:index' %}" method="get" role="search">
+  <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+  <input type="search" name="q" placeholder="Rechercher..." aria-label="Rechercher">
+</form>
+{% endblock %}
+
+{% block usertools %}
+{% if has_permission %}
+<div id="user-tools" class="admin-user-menu">
+  <span class="admin-user-menu__welcome">
+    Bienvenue, <strong>{% firstof user.first_name user.get_username %}</strong>.
+  </span>
+  {% if site_url %}
+    <a href="{{ site_url }}">Voir le site</a>
+  {% endif %}
+  {% if user.has_usable_password %}
+    <a href="{% url 'admin:password_change' %}">Modifier le mot de passe</a>
+  {% endif %}
+  <form id="logout-form" method="post" action="{% url 'admin:logout' %}">
+    {% csrf_token %}
+    <button type="submit">Déconnexion</button>
+  </form>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/admin.css' %}">
+{% endblock %}

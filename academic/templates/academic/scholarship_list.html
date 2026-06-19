@@ -1,0 +1,39 @@
+{% extends "academic/base.html" %}
+
+{% block title %}Bourses - EduManage{% endblock %}
+{% block breadcrumb %}Bourses{% endblock %}
+
+{% block content %}
+<div class="table-wrap">
+  <h1 class="section-title">Suivi des bourses</h1>
+
+  {% if scholarships %}
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Élève</th>
+            <th>Libellé</th>
+            <th>Montant</th>
+            <th>Date d'attribution</th>
+            <th>Active</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for scholarship in scholarships %}
+          <tr>
+            <td>{{ scholarship.student }}</td>
+            <td>{{ scholarship.label }}</td>
+            <td>{{ scholarship.amount }}</td>
+            <td>{{ scholarship.awarded_date }}</td>
+            <td>{{ scholarship.active|yesno:"Oui,Non" }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="alert alert-info mb-0">Aucune bourse.</div>
+  {% endif %}
+</div>
+{% endblock %}

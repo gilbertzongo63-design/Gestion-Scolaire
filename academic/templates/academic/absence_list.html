@@ -1,0 +1,51 @@
+{% extends "academic/base.html" %}
+
+{% block title %}Absences - EduManage{% endblock %}
+{% block breadcrumb %}Absences{% endblock %}
+
+{% block content %}
+<div class="table-wrap">
+  <h1 class="section-title">Suivi des absences</h1>
+
+  {% if request.user.is_authenticated and request.user.role == 'student' %}
+    <div class="mb-3">
+      <a class="btn btn-sm btn-primary" href="{% url 'academic:absence_report' %}"><i class="fas fa-plus"></i> Signaler une absence</a>
+    </div>
+  {% endif %}
+
+  {% if absences %}
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Étudiant</th>
+            <th>Cours</th>
+            <th>Date</th>
+            <th>Motif</th>
+            <th>Justifiée</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for absence in absences %}
+          <tr>
+            <td>{{ absence.student }}</td>
+            <td>{{ absence.course|default:"-" }}</td>
+            <td>{{ absence.absence_date }}</td>
+            <td>{{ absence.reason }}</td>
+            <td>{{ absence.justified|yesno:"Oui,Non" }}</td>
+            <td>
+              {% if request.user.is_authenticated and request.user.role == 'admin' and not absence.justified %}
+                <a class="btn btn-sm btn-success" href="{% url 'academic:absence_approve' absence.pk %}"><i class="fas fa-check"></i> Approuver</a>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="alert alert-info mb-0">Aucune absence.</div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "academic/base.html" %}
+
+{% block title %}Signaler une absence - EduManage{% endblock %}
+{% block breadcrumb %}Signaler une absence{% endblock %}
+
+{% block content %}
+<div class="table-wrap">
+  <h1 class="section-title">{{ action }}</h1>
+  <form method="post" class="mb-3">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <div class="mb-3">
+      <label class="form-label">Cours</label>
+      {{ form.course }}
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Date d'absence</label>
+      {{ form.absence_date }}
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Motif / justification</label>
+      {{ form.reason }}
+    </div>
+    <button class="btn btn-primary" type="submit"><i class="fas fa-paper-plane"></i> Envoyer</button>
+    <a class="btn btn-secondary" href="{% url 'academic:absence_list' %}">Annuler</a>
+  </form>
+</div>
+{% endblock %}

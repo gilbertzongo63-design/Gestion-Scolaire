@@ -1,0 +1,48 @@
+{% extends "academic/base.html" %}
+
+{% block title %}Classes - EduManage{% endblock %}
+{% block breadcrumb %}Classes{% endblock %}
+
+{% block content %}
+<div class="table-wrap">
+  <h1 class="section-title">Liste des classes</h1>
+
+  {% if request.user.is_authenticated and request.user.role == 'admin' %}
+    <div class="mb-3">
+      <a class="btn btn-sm btn-primary" href="{% url 'academic:class_create' %}"><i class="fas fa-plus"></i> Créer une classe</a>
+    </div>
+  {% endif %}
+
+  {% if classes %}
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Nom de la classe</th>
+            <th>Année</th>
+            <th>Nombre d'étudiants</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for class in classes %}
+          <tr>
+            <td>{{ class.name }}</td>
+            <td>{{ class.year }}</td>
+            <td>{{ class.students.count }}</td>
+            <td>
+              {% if request.user.is_authenticated and request.user.role == 'admin' %}
+                <a class="btn btn-sm btn-outline-secondary" href="{% url 'academic:class_update' class.pk %}"><i class="fas fa-edit"></i> Éditer</a>
+                <a class="btn btn-sm btn-outline-danger" data-confirm="Supprimer cette classe ?" href="{% url 'academic:class_delete' class.pk %}"><i class="fas fa-trash"></i> Supprimer</a>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="alert alert-info mb-0">Aucune classe.</div>
+  {% endif %}
+</div>
+{% endblock %}

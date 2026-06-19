@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Tableau de bord Étudiant - Gestion scolaire{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-md-4 mb-4">
+    <div class="card border-primary shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Notes</h5>
+        <p class="display-6">{{ grades_count }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4 mb-4">
+    <div class="card border-danger shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Absences</h5>
+        <p class="display-6">{{ absences_count }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4 mb-4">
+    <div class="card border-success shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Bulletins</h5>
+        <p class="display-6">{{ report_cards_count }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+<!-- Actions rapides étudiant -->
+{% block actions %}
+<div class="row mt-4">
+  <div class="col-12">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Accès rapide</h5>
+        <div class="btn-group" role="group">
+          <a href="{% url 'academic:grade_list' %}" class="btn btn-sm btn-outline-primary">Voir mes notes</a>
+          <a href="{% url 'academic:absence_list' %}" class="btn btn-sm btn-outline-warning">Voir mes absences</a>
+          <a href="{% url 'academic:report_card_list' %}" class="btn btn-sm btn-outline-success">Mes bulletins</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

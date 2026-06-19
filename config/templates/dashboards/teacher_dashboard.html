@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Tableau de bord Enseignant - Gestion scolaire{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-md-4 mb-4">
+    <div class="card border-primary shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Cours</h5>
+        <p class="display-6">{{ courses_count }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4 mb-4">
+    <div class="card border-success shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Examens créés</h5>
+        <p class="display-6">{{ exams_count }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4 mb-4">
+    <div class="card border-warning shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Notes enregistrées</h5>
+        <p class="display-6">{{ grades_count }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row">
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Messages non lus</h5>
+        <p>{{ messages_count }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Actions rapides pour l'enseignant -->
+<div class="row mt-4">
+  <div class="col-12">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Actions rapides</h5>
+        <div class="btn-group" role="group">
+          <a href="{% url 'academic:exam_create' %}" class="btn btn-sm btn-primary">Créer examen</a>
+          <a href="{% url 'academic:grade_create' %}" class="btn btn-sm btn-success">Saisir note</a>
+          <a href="{% url 'academic:course_list' %}" class="btn btn-sm btn-outline-secondary">Mes cours</a>
+          <a href="{% url 'academic:grade_list' %}" class="btn btn-sm btn-outline-secondary">Toutes les notes</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

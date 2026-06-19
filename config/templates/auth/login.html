@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Connexion - Gestion scolaire{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-5 col-md-7">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="card-title mb-3">Connexion</h2>
+        <p class="text-muted">Veuillez saisir vos identifiants pour accéder à votre tableau de bord.</p>
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {{ form.non_field_errors }}
+          <div class="mb-3">
+            <label class="form-label" for="id_username">Nom d'utilisateur</label>
+            {{ form.username }}
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="id_password">Mot de passe</label>
+            {{ form.password }}
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Se connecter</button>
+        </form>
+        <p class="text-center text-muted mt-3">
+          Pas encore inscrit? <a href="{% url 'users:signup' %}">Créer un compte</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

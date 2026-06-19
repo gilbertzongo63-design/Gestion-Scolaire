@@ -1,0 +1,18 @@
+{% extends "academic/base.html" %}
+
+{% block title %}Confirmer suppression - Notes{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card p-3">
+      <p>Confirmez la suppression de la note de : <strong>{{ object.student }}</strong> ({{ object.exam }})</p>
+      <form method="post">
+        {% csrf_token %}
+        <button class="btn btn-danger" type="submit">Supprimer</button>
+        <a class="btn btn-secondary" href="{% url 'academic:grade_list' %}">Annuler</a>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

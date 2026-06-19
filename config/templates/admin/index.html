@@ -1,0 +1,88 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">Accueil</a>
+  &rsaquo; Administration du Site
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="admin-dashboard">
+  <div class="admin-dashboard__main">
+    <div class="admin-page-head">
+      <div>
+        <h1>Administration du Site</h1>
+        <p>Gérez les structures académiques, les membres et les configurations système.</p>
+      </div>
+    </div>
+
+    {% if app_list %}
+      <div class="admin-card-grid">
+        {% for app in app_list %}
+          {% for model in app.models %}
+            <section class="admin-card">
+              <div class="admin-card__icon">
+                {% if model.object_name == "Class" %}
+                  <i class="fa-regular fa-clipboard"></i>
+                {% elif model.object_name == "Course" %}
+                  <i class="fa-solid fa-book-open"></i>
+                {% elif model.object_name == "Student" %}
+                  <i class="fa-solid fa-user-graduate"></i>
+                {% elif model.object_name == "Teacher" %}
+                  <i class="fa-solid fa-chalkboard-user"></i>
+                {% elif model.object_name == "User" %}
+                  <i class="fa-solid fa-users-gear"></i>
+                {% else %}
+                  <i class="fa-solid fa-folder"></i>
+                {% endif %}
+              </div>
+              <h2>{{ model.name }}</h2>
+              <p>{{ app.name }}</p>
+              <div class="admin-card__actions">
+                {% if model.add_url %}
+                  <a class="button primary" href="{{ model.add_url }}">Ajouter</a>
+                {% endif %}
+                {% if model.admin_url %}
+                  <a class="button secondary" href="{{ model.admin_url }}">Modifier</a>
+                {% endif %}
+              </div>
+            </section>
+          {% endfor %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <p>{% translate "You don't have permission to view or edit anything." %}</p>
+    {% endif %}
+  </div>
+
+  <aside class="admin-dashboard__aside">
+    <section class="admin-panel">
+      <h2>Accès rapide</h2>
+      <div class="quick-list">
+        {% for app in app_list %}
+          {% for model in app.models %}
+            {% if model.admin_url %}
+              <a href="{{ model.admin_url }}">
+                <span>{{ model.name }}</span>
+                <i class="fa-solid fa-chevron-right"></i>
+              </a>
+            {% endif %}
+          {% endfor %}
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="admin-status">
+      <h2>État du système</h2>
+      <div>
+        <span>Serveur principal</span>
+        <strong>En ligne</strong>
+      </div>
+    </section>
+  </aside>
+</div>
+{% endblock %}
+
+{% block sidebar %}{% endblock %}
